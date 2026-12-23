@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Send } from "lucide-react";
@@ -9,7 +9,7 @@ import { useStudyBuddy } from "@/context/StudyBuddyContext";
 import { Avatar } from "@/components/ui/Avatar";
 import { formatRelativeTime } from "@/lib/utils";
 
-export default function ConversationPage() {
+function ConversationContent() {
   const params = useParams();
   const convId = String(params.id);
   const {
@@ -104,5 +104,13 @@ export default function ConversationPage() {
         </form>
       </div>
     </AppShell>
+  );
+}
+
+export default function ConversationPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F8FC]" />}>
+      <ConversationContent />
+    </Suspense>
   );
 }

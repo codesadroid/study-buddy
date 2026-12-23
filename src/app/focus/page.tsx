@@ -29,7 +29,7 @@ export default function FocusRoomsPage() {
   } = useStudyBuddy();
 
   const [activeRoomId, setActiveRoomId] = useState<string>(focusRooms[0]?.id || "");
-  const [tick, setTick] = useState(Date.now());
+  const [tick, setTick] = useState(0);
   const [open, setOpen] = useState(false);
 
   const [name, setName] = useState("");
@@ -39,6 +39,7 @@ export default function FocusRoomsPage() {
   const [longBreakMinutes, setLongBreakMinutes] = useState(15);
 
   useEffect(() => {
+    setTick(Date.now());
     const id = setInterval(() => setTick(Date.now()), 500);
     return () => clearInterval(id);
   }, []);

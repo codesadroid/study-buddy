@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Send, Users, LogOut, Lock, Globe } from "lucide-react";
@@ -10,7 +10,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { formatRelativeTime } from "@/lib/utils";
 
-export default function GroupDetailPage() {
+function GroupDetailContent() {
   const params = useParams();
   const router = useRouter();
   const groupId = String(params.id);
@@ -171,5 +171,13 @@ export default function GroupDetailPage() {
         </div>
       </div>
     </AppShell>
+  );
+}
+
+export default function GroupDetailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F8FC]" />}>
+      <GroupDetailContent />
+    </Suspense>
   );
 }

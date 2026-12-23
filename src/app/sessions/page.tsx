@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarDays, Clock, MapPin, Plus, Check, X } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useStudyBuddy } from "@/context/StudyBuddyContext";
@@ -14,11 +14,17 @@ export default function SessionsPage() {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
 
-  const today = new Date().toISOString().split("T")[0];
+  const [today, setToday] = useState("");
+  const [date, setDate] = useState("");
+
+  useEffect(() => {
+    const t = new Date().toISOString().split("T")[0];
+    setToday(t);
+    setDate(t);
+  }, []);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [subject, setSubject] = useState<string>("Computer Science");
-  const [date, setDate] = useState(today);
   const [startTime, setStartTime] = useState("19:00");
   const [endTime, setEndTime] = useState("20:00");
   const [format, setFormat] = useState<StudyFormat>("online");

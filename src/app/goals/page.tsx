@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Flame, Trophy, CheckCircle2, Trash2, Timer, Users } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useStudyBuddy } from "@/context/StudyBuddyContext";
@@ -27,9 +27,11 @@ export default function GoalsPage() {
   const [subject, setSubject] = useState<string>("Computer Science");
   const [targetValue, setTargetValue] = useState(5);
   const [unit, setUnit] = useState("hours");
-  const [deadline, setDeadline] = useState(
-    new Date(Date.now() + 7 * 86400000).toISOString().split("T")[0]
-  );
+  const [deadline, setDeadline] = useState("");
+
+  useEffect(() => {
+    setDeadline(new Date(Date.now() + 7 * 86400000).toISOString().split("T")[0]);
+  }, []);
 
   if (!currentUser) return null;
 
